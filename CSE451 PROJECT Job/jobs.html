@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Job Finder - JobBuddy™</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="white" fill-opacity="0.06"/><path d="M7 12h10M7 8h10M7 16h10" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div><h1>JobBuddy™ - Job Finder</h1><div class="small">Find Jobs & Generate Custom Cover Letters with AI</div></div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="cover.html">Cover</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="#" id="userMenuBtn" class="btn ghost" style="display:none"></a>
+      <a href="login.html" id="signInBtn" class="btn ghost">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <div class="section-title">Find Your Next Opportunity</div>
+      
+      <!-- Search Form -->
+      <div class="form-row" style="margin-top:12px">
+        <div>
+          <label>Job Title / Keyword</label>
+          <input id="jobKeyword" type="text" placeholder="e.g., Software Engineer, Designer"/>
+        </div>
+        <div>
+          <label>Location</label>
+          <input id="jobLocation" type="text" placeholder="City, State or Remote"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Job Type</label>
+          <select id="jobType">
+            <option value="">All Types</option>
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+        <div>
+          <label>Experience Level</label>
+          <select id="experienceLevel">
+            <option value="">All Levels</option>
+            <option value="entry">Entry Level</option>
+            <option value="mid">Mid Level</option>
+            <option value="senior">Senior Level</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions mt-8">
+        <button id="searchJobs" class="btn">🔍 Search Jobs</button>
+        <button id="showSavedJobs" class="btn ghost">📌 My Saved Jobs</button>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="loadingIndicator" class="loading-spinner" style="display:none;margin-top:20px">
+        <div class="spinner"></div>
+        <p>Searching for jobs...</p>
+      </div>
+
+      <!-- Results Section -->
+      <div style="margin-top:24px" id="resultsSection">
+        <div class="section-title">Job Results</div>
+        <div id="jobResults" class="jobs-list mt-8"></div>
+      </div>
+
+      <!-- Saved Jobs Section -->
+      <div style="margin-top:24px;display:none" id="savedJobsSection">
+        <div class="section-title">Your Saved Jobs</div>
+        <div id="savedJobsList" class="jobs-list mt-8"></div>
+      </div>
+    </section>
+
+    <aside class="card widget-list fade-in">
+      <div><strong>🚀 AI-Powered Features</strong></div>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--muted)">
+        <li><strong>Smart Search:</strong> Find relevant entry-level opportunities</li>
+        <li><strong>Cover Letter Generator:</strong> Create custom cover letters for each job with one click</li>
+        <li><strong>Application Tracking:</strong> Save jobs and track your application status</li>
+        <li><strong>Resume Matching:</strong> AI analyzes how well your resume matches each job</li>
+      </ul>
+      <div style="margin-top:12px"><a class="link" href="about.html">Learn more →</a></div>
+    </aside>
+  </main>
+
+  <!-- Job Detail Modal -->
+  <div id="jobModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalJobTitle">Job Title</h2>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="job-detail-header">
+          <div>
+            <h3 id="modalCompany">Company Name</h3>
+            <div class="job-meta">
+              <span id="modalLocation">📍 Location</span>
+              <span id="modalType">💼 Job Type</span>
+              <span id="modalSalary" style="display:none">💰 Salary</span>
+            </div>
+          </div>
+        </div>
+        <div class="job-description">
+          <h4>Job Description</h4>
+          <div id="modalDescription">Job description will appear here...</div>
+        </div>
+        <div class="modal-actions">
+          <button id="saveJobBtn" class="btn">📌 Save Job</button>
+          <button id="generateCoverLetterBtn" class="btn">✨ Generate Cover Letter</button>
+          <button id="applyBtn" class="btn ghost">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover Letter Modal -->
+  <div id="coverLetterModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>AI-Generated Cover Letter</h2>
+        <button class="modal-close" id="closeCoverLetterModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="generatedCoverLetter" class="generated-content"></div>
+        <div class="modal-actions">
+          <button id="saveCoverLetterBtn" class="btn">💾 Save Cover Letter</button>
+          <button id="copyCoverLetterBtn" class="btn ghost">📋 Copy to Clipboard</button>
+          <button id="editCoverLetterBtn" class="btn ghost">✏️ Edit in Cover Builder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">JobBuddy™ - AI Resume Builder & Job Finder By SAJID AHMED</div>
+  
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/groq-client.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>

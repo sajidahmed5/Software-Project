@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>About</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+  <header class="header">
+    <div class="brand"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="white" fill-opacity="0.06"/><path d="M7 12h10M7 8h10M7 16h10" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><h1>JobBuddy™ - About Us</h1><div class="small">Helping You Launch Your Career with AI-Powered Tools</div></div></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="cover.html">Cover</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <span id="userMenu"></span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <div class="section-title">About Us</div>
+      <p class="small" style="margin-top:8px">From fresh graduates to early-career professionals, our AI-powered resume and cover letter builder gives users a fast and simple way to create professional application materials. With smart AI suggestions, pre-written examples for multiple industries, and recruiter-approved templates, JobBuddy™ - AI Resume Builder & Job Finder lets you craft and download a polished resume or cover letter in minutes.</p>
+
+      <div style="margin-top:12px">
+        <div class="section-title">Key Features</div>
+        <ul style="margin-top:8px;color:var(--muted);padding-left:18px">
+          <li>AI-Powered Resume Builder: Get smart suggestions for wording, formatting, and phrasing.</li>
+          <li>Cover Letter Assistant: Create tailored cover letters in minutes with pre-written examples.</li>
+          <li>Job Finder: Discover entry-level roles matched to your skills and interests.</li>
+          <li>Templates & Examples: Recruiter-approved templates for multiple industries.</li>
+          <li>Fast Downloads: Export resumes and cover letters instantly in PDF or Word format.</li>
+          <li>Beginner-Friendly: Designed for graduates and early-career professionals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="card widget-list fade-in">
+      <div class="section-title">About JobBuddy™</div>
+      <div class="small">Our Motive & Perspective
+
+At JobBuddy™ - AI Resume Builder & Job Finder, our mission goes beyond building resumes and cover letters. We understand the stress, uncertainty, and pressure that students, new graduates, and early-career professionals face while stepping into the job market. Our goal is to ease that tension, providing simple, intelligent tools that guide users to present their best selves confidently.
+
+We believe that career success should not be reserved for a few; it’s about giving everyone—regardless of experience or background—the opportunity to shine. By combining AI technology with human-centered design, we strive to make the job search process smoother, more empowering, and even a little enjoyable..</div>
+    </aside>
+  </main>
+
+  <div class="footer">JobBuddy™ - AI Resume Builder & Job Finder By SAJID AHMED</div>
+
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+
+  <!-- Auth State Management -->
+  <script>
+    const userMenu = document.getElementById('userMenu');
+    
+    supabaseClient.getUser().then(user => {
+      if (user) {
+        userMenu.innerHTML = `
+          <span style="color: var(--muted); margin-right: 8px;">${user.email}</span>
+          <button class="btn ghost" onclick="handleSignOut()">Sign Out</button>
+        `;
+      } else {
+        userMenu.innerHTML = '<a href="login.html" class="btn ghost">Sign In</a>';
+      }
+    });
+
+    async function handleSignOut() {
+      await supabaseClient.signOut();
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

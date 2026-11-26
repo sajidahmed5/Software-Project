@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Resume Builder - JobBuddy™</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="white" fill-opacity="0.06"/><path d="M7 12h10M7 8h10M7 16h10" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div><h1>JobBuddy™ - AI Resume Builder</h1><div class="small">Create Professional Resumes with AI-Powered Assistance</div></div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="cover.html">Cover</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="#" id="userMenuBtn" class="btn ghost" style="display:none"></a>
+      <a href="login.html" id="signInBtn" class="btn ghost">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <div class="section-title">Build Your Professional Resume</div>
+      
+      <!-- Loading Indicator -->
+      <div id="loadingIndicator" class="loading-spinner" style="display:none">
+        <div class="spinner"></div>
+        <p>AI is working on your resume...</p>
+      </div>
+
+      <form id="resume-form" style="margin-top:12px">
+        <!-- Personal Information -->
+        <div class="form-section">
+          <h3 class="form-section-title">Personal Information</h3>
+          <div class="form-row">
+            <div>
+              <label>Full Name *</label>
+              <input id="fullName" type="text" placeholder="John Doe" required/>
+            </div>
+            <div>
+              <label>Email *</label>
+              <input id="email" type="email" placeholder="john.doe@email.com" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Phone</label>
+              <input id="phone" type="tel" placeholder="+1 (555) 123-4567"/>
+            </div>
+            <div>
+              <label>Location</label>
+              <input id="location" type="text" placeholder="City, State/Country"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>LinkedIn Profile</label>
+              <input id="linkedin" type="url" placeholder="https://linkedin.com/in/yourprofile"/>
+            </div>
+            <div>
+              <label>Portfolio/Website</label>
+              <input id="portfolio" type="url" placeholder="https://yourportfolio.com"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="form-section">
+          <h3 class="form-section-title">Professional Summary</h3>
+          <div class="form-row full">
+            <div>
+              <label>About You</label>
+              <textarea id="summary" rows="4" placeholder="Write a brief professional summary about yourself (2-3 sentences). Click 'AI Generate' for help!"></textarea>
+              <button type="button" id="generateSummary" class="btn-small ghost mt-8">✨ AI Generate Summary</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="form-section">
+          <h3 class="form-section-title">Education</h3>
+          <div id="educationContainer">
+            <div class="education-entry" data-entry="0">
+              <div class="form-row">
+                <div>
+                  <label>Institution</label>
+                  <input type="text" name="edu_institution_0" placeholder="University Name"/>
+                </div>
+                <div>
+                  <label>Degree</label>
+                  <input type="text" name="edu_degree_0" placeholder="B.Sc. Computer Science"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label>Field of Study</label>
+                  <input type="text" name="edu_field_0" placeholder="Computer Science"/>
+                </div>
+                <div class="form-row" style="grid-template-columns: 1fr 1fr">
+                  <div>
+                    <label>Start Date</label>
+                    <input type="month" name="edu_start_0"/>
+                  </div>
+                  <div>
+                    <label>End Date</label>
+                    <input type="month" name="edu_end_0"/>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label>GPA (Optional)</label>
+                  <input type="text" name="edu_gpa_0" placeholder="3.8/4.0"/>
+                </div>
+                <div>
+                  <label>Achievements/Coursework</label>
+                  <input type="text" name="edu_achievements_0" placeholder="Dean's List, Relevant coursework"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="addEducation" class="btn-small ghost mt-8">+ Add Another Education</button>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-section">
+          <h3 class="form-section-title">Work Experience</h3>
+          <div id="experienceContainer">
+            <div class="experience-entry" data-entry="0">
+              <div class="form-row">
+                <div>
+                  <label>Company</label>
+                  <input type="text" name="exp_company_0" placeholder="Company Name"/>
+                </div>
+                <div>
+                  <label>Position</label>
+                  <input type="text" name="exp_position_0" placeholder="Software Developer Intern"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label>Location</label>
+                  <input type="text" name="exp_location_0" placeholder="City, State"/>
+                </div>
+                <div class="form-row" style="grid-template-columns: 1fr 1fr">
+                  <div>
+                    <label>Start Date</label>
+                    <input type="month" name="exp_start_0"/>
+                  </div>
+                  <div>
+                    <label>End Date</label>
+                    <input type="month" name="exp_end_0"/>
+                    <label style="font-size:12px;margin-top:4px"><input type="checkbox" name="exp_current_0"/> Current</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row full">
+                <div>
+                  <label>Responsibilities & Achievements</label>
+                  <textarea name="exp_responsibilities_0" rows="4" placeholder="• Built features using React and Node.js&#10;• Improved performance by 30%&#10;• Collaborated with team of 5"></textarea>
+                  <button type="button" class="btn-small ghost mt-8 optimize-exp" data-entry="0">✨ AI Optimize</button>
+                </div>
+              </div>
+              <button type="button" class="remove-entry btn-small danger" data-type="experience" data-entry="0" style="display:none">Remove</button>
+            </div>
+          </div>
+          <button type="button" id="addExperience" class="btn-small ghost mt-8">+ Add Another Experience</button>
+        </div>
+
+        <!-- Projects -->
+        <div class="form-section">
+          <h3 class="form-section-title">Projects</h3>
+          <div id="projectsContainer">
+            <div class="project-entry" data-entry="0">
+              <div class="form-row">
+                <div>
+                  <label>Project Title</label>
+                  <input type="text" name="proj_title_0" placeholder="E-commerce Platform"/>
+                </div>
+                <div>
+                  <label>Technologies Used</label>
+                  <input type="text" name="proj_tech_0" placeholder="React, Node.js, MongoDB"/>
+                </div>
+              </div>
+              <div class="form-row full">
+                <div>
+                  <label>Description</label>
+                  <textarea name="proj_description_0" rows="3" placeholder="Describe what you built, your role, and the impact"></textarea>
+                  <button type="button" class="btn-small ghost mt-8 optimize-proj" data-entry="0">✨ AI Optimize</button>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label>Project URL (Optional)</label>
+                  <input type="url" name="proj_url_0" placeholder="https://github.com/yourproject"/>
+                </div>
+                <div class="form-row" style="grid-template-columns: 1fr 1fr">
+                  <div>
+                    <label>Start Date</label>
+                    <input type="month" name="proj_start_0"/>
+                  </div>
+                  <div>
+                    <label>End Date</label>
+                    <input type="month" name="proj_end_0"/>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="remove-entry btn-small danger" data-type="project" data-entry="0" style="display:none">Remove</button>
+            </div>
+          </div>
+          <button type="button" id="addProject" class="btn-small ghost mt-8">+ Add Another Project</button>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-section">
+          <h3 class="form-section-title">Skills</h3>
+          <div id="skillsContainer">
+            <div class="skill-category" data-entry="0">
+              <div class="form-row">
+                <div>
+                  <label>Category</label>
+                  <input type="text" name="skill_category_0" placeholder="Technical Skills" value="Technical Skills"/>
+                </div>
+                <div>
+                  <label>Skills (comma separated)</label>
+                  <input type="text" name="skill_items_0" placeholder="JavaScript, Python, React, Node.js"/>
+                </div>
+              </div>
+              <button type="button" class="remove-entry btn-small danger" data-type="skill" data-entry="0" style="display:none">Remove</button>
+            </div>
+          </div>
+          <button type="button" id="addSkillCategory" class="btn-small ghost mt-8">+ Add Skill Category</button>
+        </div>
+
+        <!-- Certifications (Optional) -->
+        <div class="form-section">
+          <h3 class="form-section-title">Certifications (Optional)</h3>
+          <div id="certificationsContainer">
+            <div class="certification-entry" data-entry="0">
+              <div class="form-row">
+                <div>
+                  <label>Certification Name</label>
+                  <input type="text" name="cert_name_0" placeholder="AWS Certified Developer"/>
+                </div>
+                <div>
+                  <label>Issuing Organization</label>
+                  <input type="text" name="cert_issuer_0" placeholder="Amazon Web Services"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label>Date Obtained</label>
+                  <input type="month" name="cert_date_0"/>
+                </div>
+                <div>
+                  <label>Credential URL (Optional)</label>
+                  <input type="url" name="cert_url_0" placeholder="https://credential-url.com"/>
+                </div>
+              </div>
+              <button type="button" class="remove-entry btn-small danger" data-type="certification" data-entry="0" style="display:none">Remove</button>
+            </div>
+          </div>
+          <button type="button" id="addCertification" class="btn-small ghost mt-8">+ Add Certification</button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions mt-8" style="display:flex;gap:12px;flex-wrap:wrap">
+          <button type="button" id="generateCompleteResume" class="btn">🚀 Generate Complete Resume with AI</button>
+          <button type="button" id="saveResume" class="btn">💾 Save Resume</button>
+          <button type="button" id="loadResume" class="btn ghost">📂 Load My Resume</button>
+          <button type="button" id="exportPdf" class="btn ghost">📄 Export PDF</button>
+        </div>
+      </form>
+
+      <!-- Preview Section -->
+      <div style="margin-top:24px">
+        <div class="section-title">Resume Preview</div>
+        <div id="previewArea" class="resume-preview mt-8"></div>
+      </div>
+    </section>
+
+    <aside class="card widget-list fade-in">
+      <div><strong>✨ AI-Powered Features</strong></div>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--muted)">
+        <li><strong>Smart Summary:</strong> AI generates compelling professional summaries</li>
+        <li><strong>Content Optimization:</strong> Enhance bullet points for maximum impact</li>
+        <li><strong>Complete Generation:</strong> Let AI build your entire resume from scratch</li>
+        <li><strong>ATS-Friendly:</strong> Optimized for Applicant Tracking Systems</li>
+      </ul>
+      <div style="margin-top:12px"><a class="link" href="about.html">Learn more →</a></div>
+    </aside>
+  </main>
+
+  <div class="footer">JobBuddy™ - AI Resume Builder & Job Finder By SAJID AHMED</div>
+  
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/groq-client.js"></script>
+  <script src="js/resume-builder.js"></script>
+</body>
+</html>

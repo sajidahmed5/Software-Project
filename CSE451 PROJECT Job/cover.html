@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Cover Letter Builder - JobBuddy™</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="white" fill-opacity="0.06"/><path d="M7 12h10M7 8h10M7 16h10" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div><h1>JobBuddy™ - Cover Letter Builder</h1><div class="small">AI-Powered Professional Cover Letters</div></div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="cover.html">Cover</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="#" id="userMenuBtn" class="btn ghost" style="display:none"></a>
+      <a href="login.html" id="signInBtn" class="btn ghost">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <div class="section-title">Create Cover Letter</div>
+      
+      <!-- Loading Indicator -->
+      <div id="loadingIndicator" class="loading-spinner" style="display:none">
+        <div class="spinner"></div>
+        <p>AI is crafting your cover letter...</p>
+      </div>
+
+      <form id="cover-form">
+        <!-- Job Information -->
+        <div class="form-section">
+          <h3 class="form-section-title">Job Information</h3>
+          <div class="form-row">
+            <div>
+              <label>Company Name *</label>
+              <input id="company" type="text" placeholder="e.g., Google, Microsoft" required/>
+            </div>
+            <div>
+              <label>Job Title *</label>
+              <input id="jobTitle" type="text" placeholder="e.g., Software Engineer" required/>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div>
+              <label>Job Description (Optional - helps AI personalize)</label>
+              <textarea id="jobDescription" rows="4" placeholder="Paste the job description here for better AI-generated cover letters..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Your Information -->
+        <div class="form-section">
+          <h3 class="form-section-title">Your Information</h3>
+          <div class="form-row">
+            <div>
+              <label>Your Name</label>
+              <input id="yourName" type="text" placeholder="Your Full Name"/>
+            </div>
+            <div>
+              <label>Your Email</label>
+              <input id="yourEmail" type="email" placeholder="your.email@example.com"/>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div>
+              <label>Key Skills/Background (helps AI personalize)</label>
+              <textarea id="keySkills" rows="3" placeholder="e.g., 3 years of React development, built scalable web applications, strong in JavaScript and TypeScript"></textarea>
+            </div>
+          </div>
+          <button type="button" id="loadFromResume" class="btn-small ghost mt-8">📂 Load from My Resume</button>
+        </div>
+
+        <!-- Cover Letter Content -->
+        <div class="form-section">
+          <h3 class="form-section-title">Cover Letter</h3>
+          <div class="form-row full">
+            <div>
+              <label>Letter Content</label>
+              <textarea id="coverText" rows="15" placeholder="Write your cover letter here or click 'AI Generate' to create one automatically..."></textarea>
+            </div>
+          </div>
+          <div class="char-count" id="charCount">0 characters</div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions mt-8" style="display:flex;gap:12px;flex-wrap:wrap">
+          <button type="button" id="generateCoverLetter" class="btn">✨ AI Generate Cover Letter</button>
+          <button type="button" id="improveCoverLetter" class="btn ghost">🔧 AI Improve Current Letter</button>
+          <button type="button" id="saveCoverLetter" class="btn">💾 Save Cover Letter</button>
+          <button type="button" id="exportCoverLetter" class="btn ghost">📄 Export as PDF</button>
+        </div>
+      </form>
+
+      <!-- Saved Cover Letters -->
+      <div style="margin-top:24px">
+        <div class="section-title">Your Saved Cover Letters</div>
+        <div id="savedLettersList" class="saved-letters-list mt-8"></div>
+      </div>
+    </section>
+
+    <aside class="card widget-list fade-in">
+      <div><strong>✨ AI-Powered Features</strong></div>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--muted)">
+        <li><strong>Smart Generation:</strong> AI creates personalized cover letters based on job details</li>
+        <li><strong>Resume Integration:</strong> Pull information from your saved resume automatically</li>
+        <li><strong>Job Matching:</strong> Highlights relevant skills and experiences for each role</li>
+        <li><strong>Professional Tone:</strong> Maintains the perfect balance of confidence and professionalism</li>
+        <li><strong>Quick Edits:</strong> AI can improve and refine your existing drafts</li>
+      </ul>
+      <div style="margin-top:12px"><a class="link" href="about.html">Learn more →</a></div>
+    </aside>
+  </main>
+
+  <div class="footer">JobBuddy™ - AI Resume Builder & Job Finder By SAJID AHMED</div>
+  
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/groq-client.js"></script>
+  <script src="js/cover-letter.js"></script>
+</body>
+</html>

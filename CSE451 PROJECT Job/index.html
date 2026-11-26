@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>JobBuddy™ - AI Resume Builder & Job Finder</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="white" fill-opacity="0.06"/><path d="M7 12h10M7 8h10M7 16h10" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1>JobBuddy™ - AI Resume Builder & Job Finder</h1>
+        <div class="small">Design Your Perfect Resume, Job Letters and Land Your First Job — Fast and Easy</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="cover.html">Cover</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="about.html">About</a>
+      <a href="#" id="userMenuBtn" class="btn ghost" style="display:none"></a>
+      <a href="login.html" id="signInBtn" class="btn ghost">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card hero fade-in">
+      <div class="meta">
+        <h2>Design Your Perfect Resume, Job Letters and Land Your First Job — Fast and Easy</h2>
+        <p class="lead">Build confidence and get job-ready faster with AI-powered tools designed to help you present your best self to employers.</p>
+        <div class="mt-8">
+          <a class="btn" href="resume.html">Create Resume</a>
+          <a class="btn ghost" href="jobs.html">Explore Jobs</a>
+        </div>
+      </div>
+      <div style="width:260px">
+        <div class="card p-12 center">
+          <div style="font-weight:800">Want To Know More?</div>
+          <div class="small mt-8">Explore how we support your journey from graduate to hired.</div>
+          <div class="mt-8"><a class="btn ghost" href="about.html">Learn more</a></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card widget-list fade-in">
+      <div><strong>✨ New! AI-Powered Features</strong></div>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--muted)">
+        <li><strong>Smart Resume Builder:</strong> AI generates professional content optimized for ATS systems</li>
+        <li><strong>Custom Cover Letters:</strong> Create personalized cover letters for each job in seconds</li>
+        <li><strong>Cloud Storage:</strong> Save your resumes and applications securely with Supabase</li>
+        <li><strong>Job Matching:</strong> Find opportunities and get AI-generated cover letters instantly</li>
+      </ul>
+      <div style="margin-top:12px"><a class="link" href="cover.html">Create Cover letter →</a></div>
+    </aside>
+  </main>
+
+  <div class="footer">JobBuddy™ - AI Resume Builder & Job Finder <span class="small">By SAJID AHMED</span></div>
+  
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script>
+    // Update UI based on auth state
+    document.addEventListener('DOMContentLoaded', () => {
+      if (supabaseClient && supabaseClient.isAuthenticated()) {
+        const user = supabaseClient.getCurrentUser();
+        document.getElementById('signInBtn').style.display = 'none';
+        const userBtn = document.getElementById('userMenuBtn');
+        userBtn.style.display = 'block';
+        userBtn.textContent = user.email;
+        userBtn.onclick = async () => {
+          if (confirm('Sign out?')) {
+            await supabaseClient.signOut();
+            window.location.reload();
+          }
+        };
+      }
+    });
+  </script>
+</body>
+</html>
